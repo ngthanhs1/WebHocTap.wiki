@@ -4,7 +4,11 @@
 - Chức năng: Cho phép bạn định nghĩa các đường dẫn (routes) mà ứng dụng sẽ xử lý.
 - Phương thức HTTP: Bạn có thể sử dụng các phương thức như GET để chỉ định hành động cho từng yêu cầu.
 ### Code
-### review man hinh
+```
+Route::get('/Thuvien','App\Http\Controllers\ThuvienController@displayThuvien');
+```
+### Review
+![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/image.png)
 # User story 6:Controller
 ### Định nghĩa
 - Controller là một lớp PHP giúp xử lý các yêu cầu HTTP từ người dùng.Nó nhận yêu cầu, thực hiện các tác vụ như truy xuất dữ liệu từ cơ sở dữ liệu, và trả về phản hồi cho người dùng.
@@ -13,10 +17,16 @@
 * Tách biệt logic: Giúp tách biệt logic xử lý yêu cầu khỏi định tuyến, làm cho mã nguồn dễ quản lý hơn.
 * Thực hiện các tác vụ như truy xuất dữ liệu từ cơ sở dữ liệu hoặc xác thực đầu vào của người dùng.
 * Tạo và trả về phản hồi cho người dùng, thường là HTML hoặc dữ liệu JSON.
-
-***
-
-### code ve controller
+### Code
+```
+class ThuvienController extends Controller
+{
+    public function displayThuvien(){
+        $trangName =["Web Hoc Tap", "abc", "dggd"];
+        return(view('Thuvien',compact('trangName')));
+    }
+}
+```
 ### 
 # User story 7: View
 ## Lý thuyết
@@ -29,4 +39,25 @@
 * Truyền dữ liệu dễ dàng: Cho phép gửi biến từ Controller sang View để hiển thị nội dung cụ thể.
 * Blade Templating Engine: Cung cấp cú pháp ngắn gọn, hỗ trợ điều kiện và vòng lặp.
 * Tái sử dụng: Có thể tạo template chung để dùng lại cho nhiều View, tiết kiệm thời gian và công sức.
-### chup ma public chay
+### Code
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thu vien</title>
+</head>
+<body>
+    <div>
+        {{$trangName[0]}}
+
+         {{$trangName[1]}}
+
+          {{$trangName[2]}}
+    </div>
+</body>
+</html>
+```
+### Review trang
+![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/image.png)
