@@ -41,21 +41,31 @@ echo "<br>";
 echo $y;
 ?>
 ```
-* Các kiểu dữ liệu PHP:
+### Các kiểu dữ liệu PHP:
 Biến có thể lưu trữ dữ liệu có nhiều kiểu khác nhau và mỗi kiểu dữ liệu có thể thực hiện những chức năng khác nhau.
 
 PHP hỗ trợ các kiểu dữ liệu sau:
 
-Sợi dây
-Số nguyên
-Float (số dấu chấm động - còn gọi là double)
-Boolean
-Mảng
-Sự vật
-VÔ GIÁ TRỊ
-Tài nguyên
+* Sợi dây
+* Số nguyên
+* Float (số dấu chấm động - còn gọi là double)
+* Boolean
+* Mảng
+* Sự vật
+* VÔ GIÁ TRỊ
+* Tài nguyên
 
+```
+<?php
+$str = "PHP";
+$int = 10;
+$float = 2.5;
+$bool = false;
+$arr = ["red", "green", "blue"];
+$obj = (object) ["x" => 1, "y" => 2];
 
+?>
+```
 ### Vòng lặp
 * Vòng lặp trong PHP cho phép thực thi mã nhiều lần, với các loại như for, while, và foreach.
 ```
