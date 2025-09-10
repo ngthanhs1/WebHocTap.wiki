@@ -3,7 +3,7 @@
 # [Laravel Framework](url)
 
 ```
-composer create-project --prefer-dist laravel/laravel Tên_ứng dụng
+composer create-project --prefer-dist laravel/laravel Hoctap
 
 ```
 ## Apply User Story 1 vào [Laravel Framework](url)
