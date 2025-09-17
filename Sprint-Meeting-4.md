@@ -26,5 +26,20 @@ class Thuvien extends Model
 # **User story 10**
 ## Eloquent ORM
 ### 1. Khái niệm
-### 2. Code: Thuc hien bang 
+### 2. Code
+* Migrate
+```
+@ngthanhs1 ➜ /workspaces/WebHocTap/Hoctap (main) $ php artisan migrate
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+
+   INFO  Running migrations.  
+
+  2025_09_17_142425_create_questions_table ............................................................................................ 10.22ms DONE
+  2025_09_17_142425_create_topics_table ................................................................................................ 3.53ms DONE
+  2025_09_17_142426_create_choices_table ............................................................................................... 4.18ms DONE
+  2025_09_17_142554_create_thongke__table .............................................................................................. 4.01ms DONE
+```
+* Db:seed
+```
+
 ### 3.Demo
