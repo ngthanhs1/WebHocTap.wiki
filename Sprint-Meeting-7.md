@@ -24,12 +24,103 @@ public function index()
     }
 ```
 #### Api của Questions
+```
+public function index()
+    {
+        $questions = Question::with('choices')->get();
+        return response()->json($questions);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'topic_id' => ['required','integer','exists:topics,id'],
+            'content'  => ['required','string','max:1000'],
+            'choices'  => ['nullable','array'],
+            'choices.*.content' => ['required_with:choices','string','max:1000'],
+            'choices.*.is_correct' => ['nullable','boolean'],
+        ]);
+
+        $question = Question::create([
+            'topic_id' => $data['topic_id'],
+            'content'  => $data['content'],
+        ]);
+
+        if (!empty($data['choices'])) {
+            foreach ($data['choices'] as $choiceData) {
+                $question->choices()->create([
+                    'content' => $choiceData['content'],
+                    'is_correct' => (bool)($choiceData['is_correct'] ?? false),
+                ]);
+            }
+        }
+
+        return response()->json($question->load('choices'), 201);
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $question = Question::with('choices')->find($id);
+        if (!$question) {
+            return response()->json(['error' => 'Question not found'], 404);
+        }
+        return response()->json($question);
+    }
+```
 #### Api của Choices
+```
+public function index()
+    {
+        $choices = Choice::all();
+        return response()->json($choices);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'question_id' => ['required','integer','exists:questions,id'],
+            'content' => ['required','string','max:1000'],
+            'is_correct' => ['nullable','boolean'],
+        ]);
+
+        $choice = Choice::create([
+            'question_id' => $data['question_id'],
+            'content' => $data['content'],
+            'is_correct' => (bool)($data['is_correct'] ?? false),
+        ]);
+
+        return response()->json($choice, 201);
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $choice = Choice::find($id);
+        if (!$choice) {
+            return response()->json(['error' => 'Choice not found'], 404);
+        }
+        return response()->json($choice);
+    }
+```
 #### APi của ThongKe
 
 ## Demo
 #### Demo của API hiện thị
 ![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/apiTop.png)
+
+![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/apiQues.png)
+
 
 #User Story 15: API Controller
 
