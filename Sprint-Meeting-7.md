@@ -15,6 +15,17 @@
 * DELETE /api/products/1 → xóa sản phẩm
 
 ## Code
+#### Api của Topics
+```
+public function index()
+    {
+        $topics = \App\Models\Topic::all();
+        return response()->json($topics);
+    }
+```
+#### Api của Questions
+#### Api của Choices
+#### APi của ThongKe
 
 ## Demo
 
