@@ -28,6 +28,8 @@ public function index()
 #### APi của ThongKe
 
 ## Demo
+#### Demo của API hiện thị
+![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/apiTop.png)
 
 #User Story 15: API Controller
 
