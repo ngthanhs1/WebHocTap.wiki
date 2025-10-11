@@ -7,27 +7,122 @@
 * 
 ### 2. Code: Create model_Hoctap
 ```
-Class Cauhoi{
-$fillable=['cauhoi','dapan'];
+class Question extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['topic_id', 'content'];
+
+    // Quan hệ
+    public function topic()   { return $this->belongsTo(Topic::class); }
+    public function choices() { return $this->hasMany(Choice::class); }
+
+    // Helper: ID đáp án đúng (nếu bạn thiết kế 1 đáp án đúng)
+    public function correctChoiceId(): ?int
+    {
+        $choice = $this->choices()->where('is_correct', true)->first();
+        return $choice?->id;
+    }
+}
 }
 ```
 ```
-class Thuvien extends Model
+class Question extends Model
 {
-    public $fillable =['cau hoi'];
+    use HasFactory;
+
+    protected $fillable = ['topic_id', 'content'];
+
+    // Quan hệ
+    public function topic()   { return $this->belongsTo(Topic::class); }
+    public function choices() { return $this->hasMany(Choice::class); }
+
+    // Helper: ID đáp án đúng (nếu bạn thiết kế 1 đáp án đúng)
+    public function correctChoiceId(): ?int
+    {
+        $choice = $this->choices()->where('is_correct', true)->first();
+        return $choice?->id;
+    }
+}
+```
+```
+class Choice extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['question_id', 'content', 'is_correct'];
+
+    protected $casts = [
+        'is_correct' => 'boolean',
+    ];
+
+    // Quan hệ
+    public function question() { return $this->belongsTo(Question::class); }
+}
+```
+```
+class ThongKe extends Model
+{
+    use HasFactory;
+
+    protected $table = 'thongke';
+
+    protected $fillable = [
+        'user_id','topic_id','score','total_questions',
+        'started_at','finished_at'
+    ];
+
+    protected $casts = [
+        'started_at'  => 'datetime',
+        'finished_at' => 'datetime',
+    ];
+
+    public function user(){ return $this->belongsTo(User::class); }
+    public function topic(){ return $this->belongsTo(Topic::class); }
+
+    // % đúng = score / total_questions * 100
+    public function getAccuracyAttribute(): float
+    {
+        return $this->total_questions > 0
+            ? round($this->score * 100 / $this->total_questions, 2)
+            : 0.0;
+    }
 }
 ```
 ### 3.Demo
 # **User story 9**
 ## Migration
 ### 1. Khái niệm
+* Migration trong Laravel là công cụ quản lý cấu trúc cơ sở dữ liệu (database schema) thông qua mã nguồn.
+* Thay vì tạo bảng và cột thủ công trong phpMyAdmin hoặc SQL, lập trình viên có thể định nghĩa cấu trúc bảng bằng mã PHP.
+* Mỗi khi thay đổi cấu trúc (thêm bảng, thêm cột, đổi kiểu dữ liệu, xóa cột, v.v.), ta chỉ cần chạy lệnh Artisan để cập nhật cơ sở dữ liệu tự động.
 ### 2. Code: Thuc hien bang code
+```
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('topics', function (Blueprint $table) {
+            $table->id();
+            $table->string('usergmail', 50); // Sử dụng string để tham chiếu đến usergmail
+            $table->string('name');         // tên chủ đề
+            $table->string('slug');         // slug duy nhất theo user
+            $table->timestamps();
+
+            // Tạo foreign key constraint
+            $table->foreign('user_id')->references('usergmail')->on('Users')->cascadeOnDelete();
+            $table->unique(['user_id','slug']);
+            $table->unique(['user_id','name']); // (tuỳ chọn) tránh trùng tên trong 1 user
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('topics');
+    }
+};
+```
 ### 3.Demo
-# **User story 10**
-## Eloquent ORM
-### 1. Khái niệm
-### 2. Code
-* Migrate
 ```
 @ngthanhs1 ➜ /workspaces/WebHocTap/Hoctap (main) $ php artisan migrate
 Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
@@ -39,6 +134,11 @@ Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:900
   2025_09_17_142426_create_choices_table ............................................................................................... 4.18ms DONE
   2025_09_17_142554_create_thongke__table .............................................................................................. 4.01ms DONE
 ```
+# **User story 10**
+## Eloquent ORM
+### 1. Khái niệm
+### 2. Code
+
 * Db:seed
 ```
 
