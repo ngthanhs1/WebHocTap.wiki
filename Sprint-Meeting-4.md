@@ -137,9 +137,28 @@ Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:900
 # **User story 10**
 ## Eloquent ORM
 ### 1. Khái niệm
+* Eloquent ORM (Object-Relational Mapping) là thư viện ORM mặc định của Laravel, giúp lập trình viên thao tác với cơ sở dữ liệu thông qua mô hình hướng đối tượng.
+* Thay vì phải viết truy vấn SQL thủ công (SELECT, INSERT, UPDATE, DELETE), Eloquent cho phép làm việc trực tiếp với Model — mỗi model đại diện cho một bảng trong cơ sở dữ liệu.
 ### 2. Code
-
-* Db:seed
 ```
+class User extends Model
+{
+    use HasFactory;
 
-### 3.Demo
+    protected $fillable = [
+        'name', 'email', 'password', 'role'
+    ];
+
+    // Một người dùng có thể tạo nhiều khóa học
+    public function courses()
+    {
+        return $this->hasMany(Course::class);
+    }
+
+    // Một người dùng có thể làm nhiều bài quiz
+    public function quizzes()
+    {
+        return $this->hasMany(Quiz::class);
+    }
+}
+```
