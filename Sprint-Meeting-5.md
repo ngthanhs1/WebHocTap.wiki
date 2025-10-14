@@ -109,8 +109,78 @@ public function edit(Question $question)
 # User Story 12
 
 ## Authentication
+
 * Dự án sử dụng xác thực (authentication) để quản lý việc đăng nhập và đăng xuất của người dùng.
-*  An toan  sesesion
-* user-> validation
-* User}Validation: fontend validation( chua hop le,emmail chua hop le
-* Backend Validation(username da ton tai)
+* Demo
+```
+<?php
+public function login(Request $request)
+{
+    try {
+        $cred = $request->validate([
+            'usergmail' => 'required|email',
+            'password'  => 'required',
+            'remember'  => ['nullable','boolean'],
+        ]);
+        $remember = (bool)($cred['remember'] ?? false);
+        $loginField = $cred['usergmail'];
+        $password = $cred['password'];
+        $fieldType = filter_var($loginField, FILTER_VALIDATE_EMAIL) ? 'usergmail' : 'username';
+
+        if (Auth::attempt([$fieldType => $loginField, 'password' => $password], $remember)) {
+            $request->session()->regenerate(); // Tạo session mới an toàn
+            return redirect()->intended('trangchinh');
+        }
+
+        return back()->withErrors([
+            'usergmail' => 'Tài khoản hoặc mật khẩu không đúng.',
+        ])->onlyInput('usergmail');
+    } catch (\Illuminate\Session\TokenMismatchException $e) {
+        return back()->withErrors([
+            'usergmail' => 'Phiên đăng nhập đã hết hạn. Vui lòng thử lại.',
+        ])->onlyInput('usergmail');
+    }
+}
+```
+
+## Sesion
+
+* Sau khi người dùng đăng nhập thành công, hệ thống sử dụng session để lưu trạng thái đăng nhập.
+* Session giúp bảo vệ thông tin người dùng, ngăn chặn truy cập trái phép vào các chức năng quan trọng.
+## User Validation
+
+### Frontend validation:
+* Kiểm tra dữ liệu đầu vào trên giao diện, ví dụ:
+* Trường email phải đúng định dạng.
+* Các trường không được để trống.
+* Hiển thị thông báo nếu dữ liệu chưa hợp lệ.
+```
+<form method="POST" action="{{ route('login') }}">
+    @csrf
+    <input type="email" name="usergmail" required placeholder="Email">
+    <input type="password" name="password" required placeholder="Mật khẩu">
+    <button type="submit">Đăng nhập</button>
+</form>
+@if ($errors->any())
+    <div>
+        @foreach ($errors->all() as $error)
+            <p style="color:red">{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
+```
+### Backend validation:
+* Kiểm tra dữ liệu ở phía server, ví dụ:
+* Email hoặc username đã tồn tại trong hệ thống thì không cho phép đăng ký mới.
+* Sử dụng hàm validate của Laravel để kiểm tra và trả về lỗi nếu có.
+```
+<?php
+public function register(Request $request)
+{
+    $request->validate([
+        'usergmail' => 'required|email|unique:users,usergmail',
+        'password' => 'required|min:6|confirmed',
+    ]);
+    // ...tạo user mới...
+}
+```
