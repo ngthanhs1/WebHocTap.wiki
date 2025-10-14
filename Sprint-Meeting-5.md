@@ -109,7 +109,7 @@ public function edit(Question $question)
 # User Story 12
 
 ## Authentication
-* Breeze
+* Dự án sử dụng xác thực (authentication) để quản lý việc đăng nhập và đăng xuất của người dùng.
 *  An toan  sesesion
 * user-> validation
 * User}Validation: fontend validation( chua hop le,emmail chua hop le
