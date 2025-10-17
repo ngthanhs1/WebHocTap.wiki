@@ -113,8 +113,9 @@ public function index()
         return response()->json($choice);
     }
 ```
-
+![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/api.png)
 ## Demo
+
 #### Demo của API hiện thị
 ![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/apiTop.png)
 
