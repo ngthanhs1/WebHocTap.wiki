@@ -1,8 +1,4 @@
-# User Story 3
-
-
-
-#User Story 4
+# User Story 3,4
 ## [Laravel Framework](url)
 
 ```
