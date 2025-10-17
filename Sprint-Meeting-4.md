@@ -1,5 +1,12 @@
 # **User story 8**
 ## Database
+* Cơ sở dữ liệu (Database) là tập hợp có tổ chức của các dữ liệu được lưu trữ trên máy tính nhằm phục vụ cho việc lưu trữ, quản lý và truy xuất thông tin một cách có hệ thống và hiệu quả.
+* Cơ sở dữ liệu là nền tảng quan trọng của mọi hệ thống phần mềm, từ ứng dụng web, di động cho đến hệ thống doanh nghiệp.
+```
+composer require aiven/aiven-laravel
+```
+<img width="717" height="223" alt="image" src="https://github.com/user-attachments/assets/d4b41b95-4d69-4f1c-b841-88b443f82367" />
+
 ## Model
 ### 1. Khái niệm
 * Model là một class, kiểu của một đối tượng.
@@ -89,7 +96,6 @@ class ThongKe extends Model
     }
 }
 ```
-### 3.Demo
 # **User story 9**
 ## Migration
 ### 1. Khái niệm
