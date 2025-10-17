@@ -20,13 +20,38 @@ Route::get('/Thuvien','App\Http\Controllers\ThuvienController@displayThuvien');
 * Tạo và trả về phản hồi cho người dùng, thường là HTML hoặc dữ liệu JSON.
 ### Code
 ```
-class ThuvienController extends Controller
-{
-    public function displayThuvien(){
-        $trangName =["Web Hoc Tap", "abc", "dggd"];
-        return(view('Thuvien',compact('trangName')));
+public function index(Request $request)
+    {
+        // Lấy thông tin user hiện tại
+        $user = Auth::user();
+        $sort = $request->get('sort', 'created_desc');
+        
+        // Lấy các chủ đề của user hiện tại với thông tin câu hỏi
+        // Sử dụng usergmail thay vì id vì đó là primary key
+        $topicsQuery = Topic::where('user_id', $user->usergmail)
+            ->withCount('questions');
+
+        // Sắp xếp theo lựa chọn
+        switch ($sort) {
+            case 'name_asc':
+                $topicsQuery->orderBy('name', 'asc');
+                break;
+            case 'updated_desc':
+                $topicsQuery->orderBy('updated_at', 'desc');
+                break;
+            case 'created_asc':
+                $topicsQuery->orderBy('created_at', 'asc');
+                break;
+            case 'created_desc':
+            default:
+                $topicsQuery->orderBy('created_at', 'desc');
+                break;
+        }
+
+        $topics = $topicsQuery->get();
+        
+        return view('trangchinh', compact('user', 'topics'));
     }
-}
 ```
 ### 
 # User story 7: View
@@ -62,3 +87,4 @@ class ThuvienController extends Controller
 ```
 ### Review trang
 ![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/image.png)
+![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/viewlog.png)
