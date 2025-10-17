@@ -1,5 +1,5 @@
 #User Story 14: Phát triển Resfful API trong Lavarel
-
+#User Story 15: API Controller
 ## Miêu tả
 #### RESTful API là kiến trúc giúp hệ thống giao tiếp với nhau thông qua giao thức HTTP, sử dụng các phương thức như GET, POST, PUT, PATCH, DELETE để thao tác dữ liệu (CRUD).
 #### Mỗi tài nguyên (resource) như user, product, order... được đại diện bởi một URL duy nhất (endpoint).
@@ -113,7 +113,6 @@ public function index()
         return response()->json($choice);
     }
 ```
-#### APi của ThongKe
 
 ## Demo
 #### Demo của API hiện thị
@@ -121,9 +120,4 @@ public function index()
 
 ![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/apiQues.png)
 
-
-#User Story 15: API Controller
-
-## Miêu tả
-## Code
-## Demo
+![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/apichoi.png)
