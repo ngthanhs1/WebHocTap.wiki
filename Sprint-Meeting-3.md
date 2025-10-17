@@ -7,6 +7,7 @@
 ```
 Route::get('/Thuvien','App\Http\Controllers\ThuvienController@displayThuvien');
 ```
+![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/route.png)
 ### Review
 ![alt](https://github.com/ngthanhs1/WebHocTap/blob/main/img/image.png)
 # User story 6:Controller
